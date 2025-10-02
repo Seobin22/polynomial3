@@ -57,6 +57,12 @@ int main(){
     }
     return 0;
 }
-int Dmalloc(float* A.coef,*B){
-
+int Dmalloc(polinomial *A, polinomial *B, polinomial *D,int count){
+for (int i = 0; i < count; i++){
+    int Aex=(*A).expon[i];
+    int Bex=(*B).expon[i];
+    float Acf=(*A).coef[i];
+    float Bcf=(*B).coef[i];
+}
+    
 }
