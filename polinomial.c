@@ -41,9 +41,9 @@ int main(){
     //구조체 A 할당
     A.coef = (float*)malloc(sizeof(float)*count);
     A.expon= (int*)malloc(sizeof(int)*count);
-    int A_expon[]={9,8,7,6,5,-1,3,2,1,-1};
+    int A_expon[]={11,8,7,6,5,4,3,2,1,-1};
     float A_coef[]={1,2,3,4,5,6,7,8,9,-1};
-    int B_expon[]={9,8,7,6,5,4,3,2,1,-1};
+    int B_expon[]={19,8,7,6,5,4,3,2,1,-1};
     float B_coef[]={31,32,33,34,35,36,37,38,39,-1};
     for(int i=0;i<count;i++){
         if (i==count-1){A.coef[i]=-1;A.expon[i]=-1;break;}
@@ -51,9 +51,9 @@ int main(){
         A.expon[i]=A_expon[i];
         
     }
-    check1(&A,count);
-    printf("A값을 체크했습니다.\n");
-    l();
+    // check1(&A,count);
+    // printf("A값을 체크했습니다.\n");
+    // l();
     //구조체 B 할당
     B.coef = (float*)malloc(sizeof(float)*count);
     B.expon= (int*)malloc(sizeof(int)*count);
@@ -64,9 +64,9 @@ int main(){
         B.expon[i]=B_expon[i];
         
     }
-    check1(&B,count);
-    printf("B값을 체크했습니다.\n");
-    l();
+    // check1(&B,count);
+    // printf("B값을 체크했습니다.\n");
+    // l();
     //D할당 coef 가 계수 expon이 지a\수
     D.coef = (float*)malloc(sizeof(float)*count);
     D.expon= (int*)malloc(sizeof(int)*count);
@@ -76,40 +76,90 @@ int main(){
     check1(&D,count);
     printf("D값을 체크했습니다.\n");
     l();
+    pmul(&A,&B,&D);
+    check1(&D,count);
     printf("fini");
     return 0;
 }
 
 
 int padd(polinomial *A, polinomial *B, polinomial *D){
-
+    int at=0,bt=0,dt=0;
+//  while (A->expon[at] != -1 && B->expon[bt] != -1){
 for (int i = 0; i < count; i++){
-    int Aex=(*A).expon[i];
-    int Bex=(*B).expon[i];
-    int Dex=(*D).expon[i];
-    float Acf=(*A).coef[i];
-    float Bcf=(*B).coef[i];
-    float Dcf=(*D).coef[i];
+    int Aex=(*A).expon[at];
+    int Bex=(*B).expon[bt];
+    int Dex=(*D).expon[dt];
+    float Acf=(*A).coef[at];
+    float Bcf=(*B).coef[bt];
+    float Dcf=(*D).coef[dt];
 
     
-    if(Aex==-1||Bex==-1||Acf==-1||Bcf==-1){
+    if(Aex==-1||Bex==-1||dt==count-1){
         // (*D).expon[i]=-1;(*D).coef[i]=-1;
-        for (int k = i; k < count; k++){(*D).expon[k]=-1;(*D).coef[k]=-1;
+        for (int k = dt; k < count; k++){(*D).expon[k]=-1;(*D).coef[k]=-1;
        } break;
     }
     else if (Aex!=Bex){
-        if(Aex>Bex){(*D).expon[i]=Aex;(*D).coef[i]=Acf;break;}
-        else{(*D).expon[i]=Bex;(*D).coef[i]=Bcf;break;}
+        if(Aex>Bex){
+            (*D).expon[dt]=Aex;
+            (*D).coef[dt]=Acf;
+            at++;dt++;
+            }
+        else{(*D).expon[dt]=Bex;(*D).coef[dt]=Bcf;
+        bt++;dt++;}
     }
-    else{
-        (*D).expon[i]=Aex;
-        (*D).coef[i]=Acf+Bcf;
+    else{//지수값이 같다.
+        (*D).expon[dt]=Aex;
+        (*D).coef[dt]=Acf+Bcf;
+        at++;
+        bt++;
+        dt++;
     }
 
 }
 return 0;
 }
 
+/////////////////////////////////////////////////////////////
+int pmul(polinomial *A, polinomial *B, polinomial *D){
+    int at=0,bt=0,dt=0;
+//  while (A->expon[at] != -1 && B->expon[bt] != -1){
+for (int i = 0; i < count; i++){
+    int Aex=(*A).expon[at];
+    int Bex=(*B).expon[bt];
+    int Dex=(*D).expon[dt];
+    float Acf=(*A).coef[at];
+    float Bcf=(*B).coef[bt];
+    float Dcf=(*D).coef[dt];
+
+    
+    if(Aex==-1||Bex==-1||dt==count-1){
+        // (*D).expon[i]=-1;(*D).coef[i]=-1;
+        for (int k = dt; k < count; k++){(*D).expon[k]=-1;(*D).coef[k]=-1;
+       } break;
+    }
+    else if (Aex!=Bex){
+        if(Aex>Bex){
+            (*D).expon[dt]=Aex;
+            (*D).coef[dt]=Acf;
+            at++;dt++;
+            }
+        else{(*D).expon[dt]=Bex;(*D).coef[dt]=Bcf;
+        bt++;dt++;}
+    }
+    else{//지수값이 같다.
+        (*D).expon[dt]=Aex;
+        (*D).coef[dt]=Acf*Bcf;
+        at++;
+        bt++;
+        dt++;
+    }
+
+}
+return 0;
+}
+/*
 int pmul(polinomial *A, polinomial *B, polinomial *D){
 
 for (int i = 0; i < count; i++){
@@ -119,9 +169,10 @@ for (int i = 0; i < count; i++){
     float Acf=(*A).coef[i];
     float Bcf=(*B).coef[i];
     float Dcf=(*D).coef[i];
-    if(Aex==-1||Bex==-1){
-        (*D).expon[i]=-1;(*D).coef[i]=-1;
-        for (int k = i; i < count; k++){(*D).expon[i]=-1;(*D).coef[i]=-1;}
+    if(Aex==-1||Bex==-1||Acf==-1||Bcf==-1){
+        // (*D).expon[i]=-1;(*D).coef[i]=-1;
+        for (int k = i; k < count; k++){(*D).expon[k]=-1;(*D).coef[k]=-1;
+       } break;
     }
     else if (Aex!=Bex){
         if(Aex>Bex){(*D).expon[i]=Aex;(*D).coef[i]=Acf;break;}
@@ -131,12 +182,13 @@ for (int i = 0; i < count; i++){
     else{
         (*D).expon[i]=Aex;
         (*D).coef[i]=Acf*Bcf;
+
     }
 
 }
 return 0;
 }
-
+*/
 
 void check1(polinomial *any,int size){
     printf("coef\n");
